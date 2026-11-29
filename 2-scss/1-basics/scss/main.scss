@@ -1,0 +1,106 @@
+// @use: Partial olarak ayrı dosyalarda tanımılanan içerikleri çağırır
+@use "variables" as *;
+@use "text";
+@use "sass:math";
+
+// DEĞİŞKEN KULLANIMI
+body {
+  background: $siyah;
+  color: $beyaz;
+}
+
+// NESTING
+// Seçicileri iç içe yazarız. Derlenince ul li a şeklinde birleşir.
+ul {
+  list-style: none;
+  margin: 0;
+
+  li {
+    margin: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid white;
+
+    a {
+      text-decoration: none;
+      color: $beyaz;
+      font-weight: bold;
+
+      &:hover {
+        background: white;
+        color: black;
+      }
+    }
+  }
+}
+
+// MIXIN
+// Tekrar eden CSS kodunu bir kez tanımlar, istediğimiz yerde kullanırız.
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kutu {
+  @include flex-center();
+  margin: 20px 0;
+}
+
+// PARAMETRELİ MIXIN
+// Değişen kısımları parametre olarak alır.
+@mixin alert($renk) {
+  background: $renk;
+  padding: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.success-alert {
+  @include alert($basari);
+}
+.error-alert {
+  @include alert($hata);
+}
+.warning-alert {
+  @include alert($uyari);
+}
+
+// EXTEND
+// % ile başlayan placeholder tek başına CSS üretmez, sadece miras verir.
+.btn {
+  padding: 10px 20px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 10px;
+  color: black;
+
+  &:hover {
+    filter: brightness(75%);
+  }
+}
+
+.success-btn {
+  @extend .btn;
+  background: $basari;
+  color: white;
+}
+
+.error-btn {
+  @extend .btn;
+  background: $hata;
+  color: white;
+}
+
+// OPERATÖRLER
+// + toplama, - çıkarma, * çarpma, math.div bölme, % mod alma
+.kutucuk {
+  @include flex-center;
+  background: rgba(62, 62, 62);
+  border-radius: math.div(100px, 5); // 20px;
+  height: 200px + 100px; // 300px
+  padding: 20px - 5px; // 15px
+  width: 100px * 4; // 400
+  margin-top: 55px % 10; // 5
+}

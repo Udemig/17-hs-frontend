@@ -1,0 +1,31 @@
+// Tekrar Kullanılabilir Header Footer Container Card gibi yapıları bu dosyada stillendiricez
+@use "variables" as *;
+@use "mixins" as *;
+
+// --- Container ---
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0px auto;
+  padding: 0 $spacing-sm;
+
+  @include respond-tablet {
+    padding: 0 $spacing-md;
+  }
+}
+
+// --- Header ---
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: $spacing-md 0;
+  background: linear-gradient(to bottom, rgba($color-background, 0.8), transparent);
+}
+
+// --- Footer ---
+footer {
+  margin-top: 500px;
+}

@@ -1,0 +1,9 @@
+// ========================================
+// @USE
+// Modern SCSS yaklaşımıdır. Dosyaları
+// birbirine bağlar. @import yerine kullanılır.
+// ========================================
+@use "variables";
+@use "base";
+@use "mixins";
+@use "components";

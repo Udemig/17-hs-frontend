@@ -1,0 +1,115 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+p {
+  color: aliceblue;
+  font-size: 16px;
+}
+
+body {
+  background: #000000;
+  color: #ffffff;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+}
+ul li {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid white;
+}
+ul li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: bold;
+}
+ul li a:hover {
+  background: white;
+  color: black;
+}
+
+.kutu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.success-alert {
+  background: #15803d;
+  padding: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.error-alert {
+  background: #b91c1c;
+  padding: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.warning-alert {
+  background: #b45309;
+  padding: 10px;
+  font-size: 18px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.btn, .error-btn, .success-btn {
+  padding: 10px 20px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 10px;
+  color: black;
+}
+.btn:hover, .error-btn:hover, .success-btn:hover {
+  filter: brightness(75%);
+}
+
+.success-btn {
+  background: #15803d;
+  color: white;
+}
+
+.error-btn {
+  background: #b91c1c;
+  color: white;
+}
+
+.kutucuk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(62, 62, 62);
+  border-radius: 20px;
+  height: 300px;
+  padding: 15px;
+  width: 400px;
+  margin-top: 5px;
+}/*# sourceMappingURL=main.css.map */
