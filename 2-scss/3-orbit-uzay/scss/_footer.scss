@@ -1,0 +1,30 @@
+@use "variables" as *;
+
+footer {
+  margin-top: 600px;
+  border-top: 1px solid $border;
+  padding-top: 60px;
+  overflow: hidden;
+  user-select: none;
+
+  .big {
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: 24vw;
+    line-height: 0.8;
+    text-align: center;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba($text, 0.2);
+    transition: color 0.6s;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+
+  p {
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 24px 0;
+  }
+}

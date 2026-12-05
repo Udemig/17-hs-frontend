@@ -1,0 +1,263 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Sayfalara özel stillendirmeleri bu dosyada yazıcaz
+
+// ---- Anasayfa ----
+// -- Hero --
+.hero {
+  height: 100vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  background-image:
+    linear-gradient(to bottom, rgba($color-background, 0.5), $color-background),
+    url("https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  h1 {
+    margin-bottom: $spacing-md;
+    text-transform: uppercase;
+    @include gradient-text(#fff, $color-primary);
+  }
+
+  p {
+    font-size: 1.25rem;
+    margin-bottom: $spacing-lg;
+    color: $color-muted;
+  }
+
+  .actions {
+    display: flex;
+    gap: $spacing-sm;
+  }
+}
+
+// -- Sanatçılar --
+.artist-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+
+  @include respond-tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.artist-card {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  overflow: hidden;
+  transition: all $transition;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: $color-primary;
+    box-shadow: $shadow-glow;
+
+    img {
+      transform: scale(1.08);
+    }
+  }
+
+  .img-wrapper {
+    height: 250px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+  }
+
+  .content {
+    padding: $spacing-md;
+
+    h3 {
+      margin-bottom: $spacing-xs;
+      color: $color-text;
+    }
+
+    p {
+      color: $color-muted;
+      font-size: 0.875rem;
+      margin-top: $spacing-xs;
+    }
+  }
+}
+
+// Badge
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: $radius-sm;
+  font-size: 0.75rem;
+}
+
+.badge-electronic {
+  background-color: rgba($color-blue, 0.2);
+  color: $color-blue;
+}
+
+.badge-house {
+  background-color: rgba($color-green, 0.2);
+  color: $color-green;
+}
+
+// -- Açıklama --
+.about {
+  background-color: $color-surface;
+
+  .about-content {
+    display: grid;
+    gap: $spacing-xl;
+    align-items: center;
+    padding: $spacing-xl $spacing-sm;
+    @include respond-desktop {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .text h2 {
+    text-align: left;
+  }
+
+  .text p {
+    font-size: 1.25rem;
+    color: $color-muted;
+  }
+
+  img {
+    border-radius: $radius;
+    box-shadow: 0 20px 50px rgba($color-secondary, 0.3);
+  }
+}
+
+// -- CTA --
+.cta {
+  padding: $spacing-xl 0;
+  text-align: center;
+  background: linear-gradient(135deg, $color-secondary, $color-primary);
+
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: $spacing-lg;
+  }
+
+  .btn-primary {
+    background-color: $color-text;
+    color: $color-secondary;
+
+    &:hover {
+      background-color: $color-background;
+      color: $color-text;
+    }
+  }
+}
+
+// ---- Biletler ----
+// -- Bilet Seçenekleri --
+.pricing-grid {
+  display: grid;
+  grid: 1fr;
+  gap: $spacing-md;
+
+  @include respond-desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pricing-card {
+    background-color: $color-surface;
+    border-radius: $radius;
+    padding: $spacing-lg;
+    text-align: center;
+    border: 1px solid $color-border;
+    transition: all $transition;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: $shadow-glow;
+    }
+
+    &.featured {
+      border-color: $color-primary;
+      transform: scale(1.05);
+      box-shadow: $shadow-glow;
+      background: linear-gradient(to bottom, $color-surface, rgba($color-primary, 0.1));
+    }
+
+    h3 {
+      color: $color-muted;
+      margin-bottom: $spacing-sm;
+    }
+
+    p {
+      font-size: 3rem;
+      font-family: $font-outfit;
+      font-weight: 900;
+      margin-bottom: $spacing-md;
+    }
+
+    ul {
+      margin-bottom: $spacing-lg;
+
+      li {
+        margin-bottom: $spacing-sm;
+        color: $color-muted;
+      }
+    }
+  }
+}
+
+// S.S.S
+.faq-section {
+  max-width: 900;
+  margin: 10px auto;
+}
+
+.faq-item {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  margin-bottom: 1rem;
+  transition: border-color $transition;
+
+  &:hover,
+  &[open] {
+    border-color: $color-primary;
+  }
+
+  summary {
+    padding: 2rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    list-style: none;
+    user-select: none;
+
+    &::after {
+      content: "+";
+      position: absolute;
+      right: 2rem;
+      color: $color-primary;
+    }
+  }
+
+  &[open] summary::after {
+    content: "-";
+  }
+
+  p {
+    padding: 0 2rem 2rem;
+    color: $color-muted;
+  }
+}

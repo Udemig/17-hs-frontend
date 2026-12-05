@@ -27,8 +27,16 @@
   }
 }
 
-@mixin respond-dektop {
-  @media (min-width: $breakpoint-dektop) {
+@mixin respond-desktop {
+  @media (min-width: $breakpoint-desktop) {
     @content;
   }
+}
+
+// Gradient Yazı (Renk geçişli yazı)
+@mixin gradient-text($from, $to, $stop: 0) {
+  background: linear-gradient(to right, $from $stop, $to);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }

@@ -23,9 +23,153 @@ header {
   z-index: 100;
   padding: $spacing-md 0;
   background: linear-gradient(to bottom, rgba($color-background, 0.8), transparent);
+
+  .container {
+    @include flex-between;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+
+  .logo {
+    font-family: $font-outfit;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: $color-primary;
+    text-shadow: 0 0 20px rgba($color-primary, 0.6);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+
+    @include respond-tablet {
+      gap: $spacing-md;
+    }
+
+    a {
+      font-weight: 500;
+      transition: color $transition;
+
+      &:not(.btn):hover,
+      &.active {
+        color: $color-primary;
+      }
+    }
+  }
+
+  .btn {
+    display: none;
+    @include respond-tablet {
+      display: inline-block;
+    }
+  }
+}
+
+// --- Buton ---
+.btn {
+  display: inline-block;
+  font-family: $font-outfit;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition;
+  padding: 1rem 2rem;
+  border: 2px solid transparent;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  padding: 1.25rem 3rem;
+}
+
+.btn-primary {
+  background-color: $color-primary;
+  color: $color-text;
+
+  &:hover {
+    filter: brightness(120%);
+    transform: translateY(-2px);
+    box-shadow: $shadow-glow;
+  }
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: $color-text;
+  color: $color-text;
+
+  &:hover {
+    background-color: $color-text;
+    color: $color-background;
+    transform: translate(-2px);
+  }
 }
 
 // --- Footer ---
 footer {
-  margin-top: 500px;
+  background-color: $color-surface;
+  padding: $spacing-xl 0 $spacing-md;
+  border-top: 1px solid $color-border;
+  text-align: center;
+
+  .brand {
+    margin-bottom: $spacing-md;
+
+    h2 {
+      color: $color-primary;
+      font-size: 1.5rem;
+    }
+
+    p {
+      color: $color-muted;
+    }
+  }
+
+  .copy {
+    color: $color-muted;
+    font-size: 0.875rem;
+  }
+}
+
+// --- Section ---
+.section {
+  padding: $spacing-xl 0;
+}
+
+.section-title {
+  font-family: $font-outfit;
+  font-size: 2.25rem;
+  font-weight: 900;
+  margin-bottom: $spacing-lg;
+  text-align: center;
+  color: $color-text;
+
+  @include respond-tablet {
+    font-size: 3rem;
+  }
+}
+
+// --- Page Header ---
+.page-header {
+  padding: 150px 0px 0px;
+  text-align: center;
+
+  h1 {
+    margin-bottom: $spacing-sm;
+    @include gradient-text($color-primary, $color-secondary, 50%);
+  }
+
+  p {
+    color: $color-muted;
+    font-size: 1.25rem;
+  }
 }
