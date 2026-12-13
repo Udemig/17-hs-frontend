@@ -98,8 +98,14 @@ for (let i = 1; i <= 10; i++) {
 // for ile dizi gezmek
 const kullanicilar = ["Ali", "Ayşe", "Fatma", "Murat", "Sadık"];
 
+// klasik for kullanımı
 for (let i = 0; i < kullanicilar.length; i++) {
   console.log(kullanicilar[i] + " kişisine mail gönderildi");
+}
+
+// for of kullanımı
+for (const kullanici of kullanicilar) {
+  console.log(kullanici + " kişisine mail gönderildi");
 }
 
 // 6) while
@@ -114,3 +120,23 @@ while (bakiye > 0) {
   console.log(ay + ".ay haracandı, kalan:" + bakiye);
   ay++; // her  döngü sonunda ay sayısını arttır
 }
+
+// 7) confirm alert prompt
+baslik("7) confirm alert prompt ");
+
+// alert("Hesabın askıya alındı");
+
+// const kullaniciYaniti = confirm("Sİlmek istediğinizden emin misiniz?");
+// console.log(kullaniciYaniti);
+
+// const kullaniciGirdisi = prompt("Yaşınız kaç?");
+// console.log(kullaniciGirdisi);
+
+// 8) do....while: en az bir kez çalışır
+baslik("9) do.....while");
+
+let sayi = 0;
+do {
+  console.log("döngü çalıştı");
+  sayi++;
+} while (sayi < 5);
